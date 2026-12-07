@@ -1,69 +1,72 @@
-import Image from "next/image";
+import Link from "next/link";
+import { questions, quizMeta, resultTypes } from "@/data/questions";
+import { Banknotes, CoinStack, GoldBars, StockChart, WealthCluster } from "@/components/Illustrations";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="lux-bg relative flex flex-1 flex-col items-center justify-center overflow-hidden px-5 py-12 sm:px-8 sm:py-16">
+      {/* 大螢幕四角的漂浮插圖（手機、平板不顯示，避免擋到文字） */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+        <Banknotes className="animate-float absolute top-[12%] left-[6%] w-44 -rotate-6 opacity-90" />
+        <StockChart className="animate-float absolute top-[10%] right-[6%] w-48 rotate-3 opacity-90 [animation-delay:-1.5s]" />
+        <GoldBars className="animate-float absolute bottom-[10%] left-[8%] w-44 opacity-90 [animation-delay:-3s]" />
+        <CoinStack className="animate-float absolute right-[8%] bottom-[12%] w-36 opacity-90 [animation-delay:-2s]" />
+      </div>
+
+      <div className="stagger relative flex w-full max-w-2xl flex-col items-center text-center">
+        <WealthCluster className="mb-8 w-full max-w-xs sm:max-w-sm" />
+
+        <p className="font-display text-sm tracking-[0.4em] text-gold-600 uppercase">
+          Wealth Personality · Q&amp;A
+        </p>
+
+        <h1 className="mt-6 font-serif text-[clamp(2rem,7vw,3.75rem)] leading-tight font-bold">
+          <span className="gold-text">{quizMeta.title}</span>
+        </h1>
+
+        <p className="mt-6 max-w-md text-base leading-relaxed text-stone-600 sm:text-lg">
+          {quizMeta.description}
+        </p>
+
+        <div className="gold-rule mt-10 w-full max-w-xs text-xs">◆</div>
+
+        {/* 測驗資訊 */}
+        <dl className="mt-8 grid w-full max-w-md grid-cols-3 gap-3 sm:gap-4">
+          {[
+            { label: "題數", value: questions.length, unit: "題" },
+            { label: "時間", value: 2, unit: "分鐘" },
+            { label: "類型", value: resultTypes.length, unit: "種" },
+          ].map((s) => (
+            <div key={s.label} className="gold-frame rounded-xl px-2 py-4">
+              <dt className="text-xs tracking-widest text-stone-500">{s.label}</dt>
+              <dd className="mt-1">
+                <span className="font-display text-3xl font-semibold text-gold-600 sm:text-4xl">{s.value}</span>
+                <span className="ml-1 text-xs text-stone-500">{s.unit}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <Link
+          href="/quiz"
+          className="btn-gold mt-12 inline-flex min-h-14 items-center gap-3 rounded-full px-10 text-base font-semibold tracking-widest sm:px-14 sm:text-lg"
+        >
+          開始測驗
+          <span aria-hidden>→</span>
+        </Link>
+
+        {/* 結果類型預覽 */}
+        <ul className="mt-12 flex flex-wrap justify-center gap-2">
+          {resultTypes.map((t) => (
+            <li
+              key={t.code}
+              className="rounded-full border border-gold-400/25 px-4 py-1.5 font-serif text-sm text-gold-700"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              {t.name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
   );
 }
